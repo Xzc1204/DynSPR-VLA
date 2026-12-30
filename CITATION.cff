@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use DynSPR-VLA, please cite the PRICAI 2026 paper below."
+title: DynSPR-VLA
+type: software
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/Xzc1204/DynSPR-VLA"
+authors:
+  - family-names: Xu
+    given-names: Zicheng
+  - family-names: Zhang
+    given-names: Yifan
+preferred-citation:
+  type: conference-paper
+  title: "Beyond Drift: Retention-Aware Prototype Neighborhood Replay for Continual VLA Adaptation"
+  authors:
+    - family-names: Xu
+      given-names: Zicheng
+    - family-names: Zhang
+      given-names: Yifan
+  conference:
+    name: "Pacific Rim International Conference on Artificial Intelligence (PRICAI)"
+  year: 2026

@@ -1,0 +1,82 @@
+{
+  "title": "Beyond Drift: Retention-Aware Prototype Neighborhood Replay for Continual VLA Adaptation",
+  "source": "Beyond_Drift_PRICAI_2026.pdf",
+  "sha256": "3a611bc61c3fc5ad7a396be794ae8695fa72b1e299d3116886cb86e81f7efe42",
+  "protocol": {
+    "stages": 10,
+    "updates_per_stage": 75,
+    "rollouts_per_cell": 5,
+    "learning_rate": 0.000001,
+    "current_batch": 4,
+    "replay_batch": 1,
+    "lambda_replay": 0.25
+  },
+  "table_1": {
+    "suite": "LIBERO-Object",
+    "method": "No Replay",
+    "final_seen_pct": 70,
+    "final_old_pct": 73.3,
+    "forgetting_pp": 11.1,
+    "bwt_pp": 0,
+    "max_drop_pp": 80
+  },
+  "table_2": {
+    "suite": "LIBERO-Object",
+    "measure": "final_seen_pct",
+    "budgets": [200, 300, 400],
+    "Random ER": [76, 80, 76],
+    "PANR-w3": [80, 74, 70],
+    "Constrained-w5": [70, 76, null],
+    "note": "The constrained 400-slot setting was infeasible."
+  },
+  "table_3": {
+    "suite": "LIBERO-Object",
+    "columns": ["final_seen_pct", "final_old_pct", "forgetting_pp", "bwt_pp", "max_drop_pp"],
+    "No Replay": [70, 73.3, 11.1, 0, 80],
+    "Random ER-b200": [76, 75.6, 22.2, -20, 80],
+    "PANR-w3-b200": [80, 80, 13.3, -8.9, 60]
+  },
+  "table_4": {
+    "suite": "LIBERO-Object",
+    "measure": "final_seen_pct",
+    "columns": ["seed_0", "seed_1", "seed_2", "seed_3", "mean", "population_sd"],
+    "PANR-w3-b200": [80, 76, 72, 76, 76, 2.83],
+    "Random ER-b200": [76, 74, 64, 72, 71.5, 4.56],
+    "Random ER-b300": [80, 72, 70, 64, 71.5, 5.72]
+  },
+  "table_5": {
+    "suite": "LIBERO-Spatial",
+    "measure": "final_seen_pct",
+    "seeds": 4,
+    "columns": ["mean", "sd", "delta_vs_no_replay_pp"],
+    "No Replay": [75, 2.6, 0],
+    "Random ER-b200": [72.5, 2.5, -2.5],
+    "Random ER-b300": [72, 4, -3],
+    "PANR-w3-b200": [75, 2.6, 0]
+  },
+  "table_6": {
+    "probed_prototypes": 51,
+    "drift_vs_gradient_cosine_r": -0.095,
+    "drift_vs_gradient_conflict_r": 0.155,
+    "score_only_success_pct_range": [55.5, 69.5],
+    "random_gated_reference_pct": 72.5
+  },
+  "table_7": {
+    "columns": ["reference", "PANR"],
+    "storage_per_100_records_MB": [14.436, 0.583],
+    "peak_gpu_memory_MB": [3097.67, 3098.74],
+    "step_time_s": [1.9538, 1.9519],
+    "extra_inference_modules": [0, 0]
+  },
+  "section_4_5": {
+    "suite": "LIBERO-Object",
+    "comparison": "single-seed window check",
+    "measure": "final_seen_pct",
+    "budget": 200,
+    "Random ER": 72,
+    "PANR-w1": 72,
+    "PANR-w3": 76,
+    "PANR-w5": 78,
+    "PANR-w7": 68
+  }
+}

@@ -1,0 +1,3 @@
+# For local SmolVLA + LIBERO training and evaluation on Linux, Python 3.12.
+# Versions are pinned in pyproject.toml. This also installs the core package.
+-e .[smolvla]
